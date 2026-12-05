@@ -1,12 +1,13 @@
-const mongoose = require("mongoose");
 
+const mongoose = require("mongoose");
 const taskSchema = new mongoose.Schema({
     title: {
         type: String,
         required: true
     },
     description: {
-        type: String
+        type: String,
+        required: true
     },
     assignedTo: {
         type: mongoose.Schema.Types.ObjectId,
@@ -18,10 +19,9 @@ const taskSchema = new mongoose.Schema({
         enum: ["Pending", "In Progress", "Completed"],
         default: "Pending"
     },
-    deadline: {
-        type: Date,
-        required: true
+dueDate: {
+        type: Date
     }
 }, { timestamps: true });
-
-module.exports = mongoose.model("Task", taskSchema);
+const Task = mongoose.model("Task", taskSchema);
+module.exports = Task;
