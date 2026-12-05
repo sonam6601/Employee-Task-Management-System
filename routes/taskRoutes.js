@@ -1,22 +1,21 @@
+
 const express = require("express");
 const router = express.Router();
-
 const {
     createTask,
-    getTasks,
+    assignTask,
+    getAllTasks,
+    getSingleTask,
+    updateTask,
     updateTaskStatus,
     deleteTask
 } = require("../controllers/taskController");
+router.post("/", createTask);
 
-const authMiddleware = require("../middleware/authMiddleware");
-
-// Protected Routes
-router.post("/", authMiddleware, createTask);
-
-router.get("/", authMiddleware, getTasks);
-
-router.put("/:id", authMiddleware, updateTaskStatus);
-
-router.delete("/:id", authMiddleware, deleteTask);
-
+router.patch("/:id/assign", assignTask);
+router.get("/", getAllTasks);
+router.get("/:id", getSingleTask);
+router.put("/:id", updateTask);
+router.patch("/:id/status", updateTaskStatus);
+router.delete("/:id", deleteTask);
 module.exports = router;
